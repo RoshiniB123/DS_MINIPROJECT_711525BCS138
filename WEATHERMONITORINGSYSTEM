@@ -1,0 +1,150 @@
+import java.util.*;
+
+public class WeatherMonitoringSystem {
+
+    static Scanner sc = new Scanner(System.in);
+    static double[] temperatures = new double[100];
+    static int n = 0;
+
+    public static void insertData() {
+        System.out.print("Enter number of readings to add: ");
+        int count = sc.nextInt();
+
+        for (int i = 0; i < count; i++) {
+            System.out.print("Enter temperature: ");
+            temperatures[n++] = sc.nextDouble();
+        }
+    }
+
+    public static void displayData() {
+        if (n == 0) {
+            System.out.println("No data available.");
+            return;
+        }
+
+        System.out.println("Temperature Readings:");
+        for (int i = 0; i < n; i++) {
+            System.out.print(temperatures[i] + " ");
+        }
+        System.out.println();
+    }
+
+    public static void mergeSort(int left, int right) {
+        if (left < right) {
+            int mid = (left + right) / 2;
+
+            mergeSort(left, mid);
+            mergeSort(mid + 1, right);
+            merge(left, mid, right);
+        }
+    }
+
+    public static void merge(int left, int mid, int right) {
+        int n1 = mid - left + 1;
+        int n2 = right - mid;
+
+        double[] L = new double[n1];
+        double[] R = new double[n2];
+
+        for (int i = 0; i < n1; i++)
+            L[i] = temperatures[left + i];
+
+        for (int j = 0; j < n2; j++)
+            R[j] = temperatures[mid + 1 + j];
+
+        int i = 0, j = 0, k = left;
+
+        while (i < n1 && j < n2) {
+            if (L[i] <= R[j]) {
+                temperatures[k++] = L[i++];
+            } else {
+                temperatures[k++] = R[j++];
+            }
+        }
+
+        while (i < n1) {
+            temperatures[k++] = L[i++];
+        }
+
+        while (j < n2) {
+            temperatures[k++] = R[j++];
+        }
+    }
+
+    public static int binarySearch(double key) {
+        int left = 0, right = n - 1;
+
+        while (left <= right) {
+            int mid = (left + right) / 2;
+
+            if (temperatures[mid] == key)
+                return mid;
+            else if (temperatures[mid] < key)
+                left = mid + 1;
+            else
+                right = mid - 1;
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) {
+
+        while (true) {
+            System.out.println("\n===== Weather Monitoring System =====");
+            System.out.println("1. Insert Temperature Data");
+            System.out.println("2. Display Data");
+            System.out.println("3. Sort Data (Merge Sort)");
+            System.out.println("4. Search Temperature (Binary Search)");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            int choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    insertData();
+                    break;
+
+                case 2:
+                    displayData();
+                    break;
+
+                case 3:
+                    if (n == 0) {
+                        System.out.println("No data to sort.");
+                    } else {
+                        mergeSort(0, n - 1);
+                        System.out.println("Data sorted successfully.");
+                    }
+                    break;
+
+                case 4:
+                    if (n == 0) {
+                        System.out.println("No data available.");
+                        break;
+                    }
+
+                    System.out.print("Enter temperature to search: ");
+                    double key = sc.nextDouble();
+
+                    int result = binarySearch(key);
+
+                    if (result != -1)
+                        System.out.println("Temperature found at index: " + result);
+                    else
+                        System.out.println("Temperature not found.");
+
+                    break;
+
+                case 5:
+                    System.out.println("Exiting program...");
+                    System.exit(0);
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+        }
+    }
+}
